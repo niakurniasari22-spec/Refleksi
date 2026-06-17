@@ -1,0 +1,677 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Media Pembelajaran Interaktif: Refleksi (Transformasi Geometri)</title>
+    <!-- Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- FontAwesome Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- MathJax for Beautiful LaTeX Math Equations -->
+    <script>
+        window.MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            },
+            options: {
+                skipHtmlTags: ['script', 'noscript', 'style', 'textarea', 'pre']
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700;800&display=swap');
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: radial-gradient(circle at top right, #1e1b4b, #0f172a);
+            overflow-x: hidden;
+        }
+
+        /* Custom Scrollbar for elegant sidebar content */
+        .custom-scrollbar::-webkit-scrollbar {
+            width: 6px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-track {
+            background: rgba(15, 23, 42, 0.3);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb {
+            background: rgba(99, 102, 241, 0.5);
+            border-radius: 8px;
+        }
+        .custom-scrollbar::-webkit-scrollbar-thumb:hover {
+            background: rgba(99, 102, 241, 0.8);
+        }
+
+        /* Aspect Ratio Container 16:9 */
+        .ratio-16-9-container {
+            position: relative;
+            width: 100%;
+            max-width: 1600px;
+            aspect-ratio: 16 / 9;
+            margin: auto;
+        }
+
+        @media (max-width: 1024px) {
+            .ratio-16-9-container {
+                aspect-ratio: auto;
+                height: auto;
+            }
+        }
+    </style>
+</head>
+<body class="min-h-screen flex items-center justify-center p-2 sm:p-4 text-slate-100">
+
+    <!-- Container Utama 16:9 Mockup -->
+    <div class="ratio-16-9-container bg-slate-900/60 backdrop-blur-xl rounded-3xl border border-slate-700/50 shadow-2xl overflow-hidden flex flex-col lg:flex-row">
+        
+        <!-- ================= SEPARUH KIRI: PANEL INTERAKTIF (50% Lebar) ================= -->
+        <div class="w-full lg:w-1/2 h-full flex flex-col p-5 sm:p-7 border-r border-slate-700/40 relative">
+            
+            <!-- HEADER: Identitas Sekolah & Penyusun -->
+            <div class="flex items-center justify-between border-b border-slate-700/50 pb-4 mb-4 shrink-0">
+                <div class="flex items-center gap-3">
+                    <div class="p-2.5 bg-indigo-600/20 text-indigo-400 rounded-xl border border-indigo-500/30">
+                        <i class="fa-solid fa-calculator text-2xl"></i>
+                    </div>
+                    <div>
+                        <h1 class="text-base sm:text-lg font-extrabold tracking-wide bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
+                            REFLEKSI (PENCERMINAN)
+                        </h1>
+                        <p class="text-xs text-slate-400 font-medium">Matematika SMA Kelas XI • Fase F</p>
+                    </div>
+                </div>
+                <div class="text-right hidden sm:block">
+                    <p class="text-xs font-semibold text-slate-300">Nia Sri Kurniasari, S. Pd., M. M</p>
+                    <p class="text-[10px] text-indigo-400 font-bold">SMAN 1 BOGOR</p>
+                </div>
+            </div>
+
+            <!-- MENU TAB NAVIGATION -->
+            <div class="flex bg-slate-950/50 p-1.5 rounded-xl border border-slate-800 shrink-0 gap-1.5 mb-5">
+                <button onclick="switchTab('tujuan')" id="tab-tujuan" class="flex-1 py-2 px-3 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-lg shadow-indigo-900/30">
+                    <i class="fa-solid fa-bullseye"></i>
+                    <span class="hidden xs:inline">Tujuan</span>
+                </button>
+                <button onclick="switchTab('materi')" id="tab-materi" class="flex-1 py-2 px-3 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800/50">
+                    <i class="fa-solid fa-book-open"></i>
+                    <span class="hidden xs:inline">Materi</span>
+                </button>
+                <button onclick="switchTab('evaluasi')" id="tab-evaluasi" class="flex-1 py-2 px-3 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800/50">
+                    <i class="fa-solid fa-circle-question"></i>
+                    <span class="hidden xs:inline">Evaluasi</span>
+                </button>
+            </div>
+
+            <!-- CONTENT AREA: Scrollable Content -->
+            <div class="flex-1 overflow-y-auto custom-scrollbar pr-1 pb-4">
+                
+                <!-- TAB 1: TUJUAN PEMBELAJARAN -->
+                <div id="content-tujuan" class="space-y-4 animate-fade-in">
+                    <div class="bg-gradient-to-br from-indigo-950/40 to-slate-900/50 p-5 rounded-2xl border border-indigo-500/20">
+                        <h3 class="text-indigo-400 font-bold text-base mb-3 flex items-center gap-2">
+                            <i class="fa-solid fa-crosshairs text-indigo-500"></i>
+                            Capaian & Tujuan Pembelajaran
+                        </h3>
+                        <p class="text-sm text-slate-300 leading-relaxed mb-4">
+                            Di akhir fase F, peserta didik dapat melakukan transformasi geometri (termasuk refleksi) terhadap berbagai bentuk kurva maupun objek geometris serta menganalisis perubahan posisi koordinatnya secara tepat.
+                        </p>
+                        
+                        <div class="space-y-3">
+                            <div class="flex gap-3 items-start">
+                                <div class="w-6 h-6 rounded-full bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold border border-indigo-500/20">1</div>
+                                <p class="text-xs sm:text-sm text-slate-300">Menjelaskan pengertian konsep dasar pencerminan (refleksi) pada bidang kartesius dengan logis.</p>
+                            </div>
+                            <div class="flex gap-3 items-start">
+                                <div class="w-6 h-6 rounded-full bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold border border-indigo-500/20">2</div>
+                                <p class="text-xs sm:text-sm text-slate-300">Menemukan dan merumuskan pola koordinat hasil refleksi terhadap sumbu $X$, sumbu $Y$, titik asal $(0,0)$, garis $y = x$, dan garis $y = -x$.</p>
+                            </div>
+                            <div class="flex gap-3 items-start">
+                                <div class="w-6 h-6 rounded-full bg-indigo-500/10 text-indigo-400 flex items-center justify-center shrink-0 mt-0.5 text-xs font-bold border border-indigo-500/20">3</div>
+                                <p class="text-xs sm:text-sm text-slate-300">Memecahkan masalah kontekstual nyata yang berkaitan dengan transformasi refleksi secara kreatif.</p>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- Panduan Penggunaan AR -->
+                    <div class="bg-gradient-to-br from-purple-950/40 to-slate-900/50 p-5 rounded-2xl border border-purple-500/20">
+                        <h3 class="text-purple-400 font-bold text-base mb-2.5 flex items-center gap-2">
+                            <i class="fa-solid fa-cube text-purple-500"></i>
+                            Panduan Eksplorasi 3D & AR
+                        </h3>
+                        <ol class="list-decimal list-inside text-xs sm:text-sm text-slate-300 space-y-2 leading-relaxed">
+                            <li>Gunakan <strong class="text-purple-300">layar sebelah kanan</strong> untuk berinteraksi langsung dengan objek koordinat 3D.</li>
+                            <li>Tarik/geser layar menggunakan mouse (desktop) atau usap jari (mobile/tablet) untuk memutar sudut pandang koordinat ruang.</li>
+                            <li>Tekan tombol <strong class="text-purple-300">AR</strong> pada penampil Assemblr untuk memproyeksikan objek matematika ke dalam ruangan nyata Anda.</li>
+                        </ol>
+                    </div>
+                </div>
+
+                <!-- TAB 2: URAIAN MATERI -->
+                <div id="content-materi" class="hidden space-y-4 animate-fade-in">
+                    <!-- Pengantar -->
+                    <div class="bg-slate-800/40 p-4 rounded-xl border border-slate-700/40">
+                        <p class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+                            <strong class="text-indigo-400">Refleksi (Pencerminan)</strong> adalah salah satu jenis transformasi geometri yang memindahkan setiap titik pada bidang dengan menggunakan sifat bayangan cermin dari titik-titik yang akan dipindahkan.
+                        </p>
+                    </div>
+
+                    <!-- Accordion Rumus Refleksi -->
+                    <div class="space-y-2.5">
+                        <!-- Sumbu X -->
+                        <div class="bg-slate-950/40 border border-slate-800 rounded-xl overflow-hidden">
+                            <button onclick="toggleAccordion('acc-sumbuX')" class="w-full p-4 flex justify-between items-center text-left hover:bg-slate-800/30 transition-all">
+                                <span class="font-semibold text-sm text-slate-200">1. Refleksi terhadap Sumbu $X$</span>
+                                <i id="icon-acc-sumbuX" class="fa-solid fa-chevron-down text-xs text-indigo-400 transition-transform duration-300"></i>
+                            </button>
+                            <div id="acc-sumbuX" class="hidden p-4 border-t border-slate-800/50 bg-slate-900/20 text-xs sm:text-sm text-slate-300 space-y-2">
+                                <p>Jika titik $P(x,y)$ direfleksikan terhadap sumbu $X$, maka bayangannya adalah $P'(x, -y)$.</p>
+                                <div class="bg-slate-950/60 p-2.5 rounded-lg text-center font-mono text-indigo-300 border border-indigo-950">
+                                    $$A(x, y) \xrightarrow{\text{Sumbu } X} A'(x, -y)$$
+                                </div>
+                                <p class="text-[11px] text-slate-400 italic">Matriks Transformasi: $\begin{pmatrix} 1 & 0 \\ 0 & -1 \end{pmatrix}$</p>
+                            </div>
+                        </div>
+
+                        <!-- Sumbu Y -->
+                        <div class="bg-slate-950/40 border border-slate-800 rounded-xl overflow-hidden">
+                            <button onclick="toggleAccordion('acc-sumbuY')" class="w-full p-4 flex justify-between items-center text-left hover:bg-slate-800/30 transition-all">
+                                <span class="font-semibold text-sm text-slate-200">2. Refleksi terhadap Sumbu $Y$</span>
+                                <i id="icon-acc-sumbuY" class="fa-solid fa-chevron-down text-xs text-indigo-400 transition-transform duration-300"></i>
+                            </button>
+                            <div id="acc-sumbuY" class="hidden p-4 border-t border-slate-800/50 bg-slate-900/20 text-xs sm:text-sm text-slate-300 space-y-2">
+                                <p>Jika titik $P(x,y)$ direfleksikan terhadap sumbu $Y$, maka bayangannya adalah $P'(-x, y)$.</p>
+                                <div class="bg-slate-950/60 p-2.5 rounded-lg text-center font-mono text-indigo-300 border border-indigo-950">
+                                    $$A(x, y) \xrightarrow{\text{Sumbu } Y} A'(-x, y)$$
+                                </div>
+                                <p class="text-[11px] text-slate-400 italic">Matriks Transformasi: $\begin{pmatrix} -1 & 0 \\ 0 & 1 \end{pmatrix}$</p>
+                            </div>
+                        </div>
+
+                        <!-- Titik Asal O(0,0) -->
+                        <div class="bg-slate-950/40 border border-slate-800 rounded-xl overflow-hidden">
+                            <button onclick="toggleAccordion('acc-titikO')" class="w-full p-4 flex justify-between items-center text-left hover:bg-slate-800/30 transition-all">
+                                <span class="font-semibold text-sm text-slate-200">3. Refleksi terhadap Titik Asal $O(0,0)$</span>
+                                <i id="icon-acc-titikO" class="fa-solid fa-chevron-down text-xs text-indigo-400 transition-transform duration-300"></i>
+                            </button>
+                            <div id="acc-titikO" class="hidden p-4 border-t border-slate-800/50 bg-slate-900/20 text-xs sm:text-sm text-slate-300 space-y-2">
+                                <p>Jika titik $P(x,y)$ direfleksikan terhadap pusat koordinat $O(0,0)$, bayangannya adalah $P'(-x, -y)$.</p>
+                                <div class="bg-slate-950/60 p-2.5 rounded-lg text-center font-mono text-indigo-300 border border-indigo-950">
+                                    $$A(x, y) \xrightarrow{O(0,0)} A'(-x, -y)$$
+                                </div>
+                                <p class="text-[11px] text-slate-400 italic">Matriks Transformasi: $\begin{pmatrix} -1 & 0 \\ 0 & -1 \end{pmatrix}$</p>
+                            </div>
+                        </div>
+
+                        <!-- Garis y = x -->
+                        <div class="bg-slate-950/40 border border-slate-800 rounded-xl overflow-hidden">
+                            <button onclick="toggleAccordion('acc-garisYsamaX')" class="w-full p-4 flex justify-between items-center text-left hover:bg-slate-800/30 transition-all">
+                                <span class="font-semibold text-sm text-slate-200">4. Refleksi terhadap Garis $y = x$</span>
+                                <i id="icon-acc-garisYsamaX" class="fa-solid fa-chevron-down text-xs text-indigo-400 transition-transform duration-300"></i>
+                            </button>
+                            <div id="acc-garisYsamaX" class="hidden p-4 border-t border-slate-800/50 bg-slate-900/20 text-xs sm:text-sm text-slate-300 space-y-2">
+                                <p>Jika titik $P(x,y)$ direfleksikan terhadap garis $y = x$, bayangannya adalah $P'(y, x)$.</p>
+                                <div class="bg-slate-950/60 p-2.5 rounded-lg text-center font-mono text-indigo-300 border border-indigo-950">
+                                    $$A(x, y) \xrightarrow{y=x} A'(y, x)$$
+                                </div>
+                                <p class="text-[11px] text-slate-400 italic">Matriks Transformasi: $\begin{pmatrix} 0 & 1 \\ 1 & 0 \end{pmatrix}$</p>
+                            </div>
+                        </div>
+
+                        <!-- Garis y = -x -->
+                        <div class="bg-slate-950/40 border border-slate-800 rounded-xl overflow-hidden">
+                            <button onclick="toggleAccordion('acc-garisYminX')" class="w-full p-4 flex justify-between items-center text-left hover:bg-slate-800/30 transition-all">
+                                <span class="font-semibold text-sm text-slate-200">5. Refleksi terhadap Garis $y = -x$</span>
+                                <i id="icon-acc-garisYminX" class="fa-solid fa-chevron-down text-xs text-indigo-400 transition-transform duration-300"></i>
+                            </button>
+                            <div id="acc-garisYminX" class="hidden p-4 border-t border-slate-800/50 bg-slate-900/20 text-xs sm:text-sm text-slate-300 space-y-2">
+                                <p>Jika titik $P(x,y)$ direfleksikan terhadap garis $y = -x$, bayangannya adalah $P'(-y, -x)$.</p>
+                                <div class="bg-slate-950/60 p-2.5 rounded-lg text-center font-mono text-indigo-300 border border-indigo-950">
+                                    $$A(x, y) \xrightarrow{y=-x} A'(-y, -x)$$
+                                </div>
+                                <p class="text-[11px] text-slate-400 italic">Matriks Transformasi: $\begin{pmatrix} 0 & -1 \\ -1 & 0 \end{pmatrix}$</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- TAB 3: EVALUASI PILIHAN GANDA (10 SOAL, 5 OPSI) -->
+                <div id="content-evaluasi" class="hidden space-y-4 animate-fade-in">
+                    
+                    <!-- Progress Bar & Status -->
+                    <div class="flex items-center justify-between text-xs font-semibold text-slate-400 bg-slate-950/40 p-3 rounded-xl border border-slate-800">
+                        <span>Progress: <span id="current-question-num" class="text-indigo-400">1</span> dari 10 Soal</span>
+                        <span id="score-counter" class="text-emerald-400">Skor Saat Ini: 0</span>
+                    </div>
+
+                    <!-- Quiz Area -->
+                    <div id="quiz-block" class="bg-gradient-to-b from-slate-900 to-slate-950 p-5 rounded-2xl border border-slate-800">
+                        <!-- Pertanyaan -->
+                        <div class="mb-5">
+                            <span class="text-[10px] uppercase tracking-wider font-extrabold text-indigo-500 bg-indigo-500/10 px-2.5 py-1 rounded-full border border-indigo-500/20">Pertanyaan</span>
+                            <h4 id="question-text" class="text-sm sm:text-base font-semibold text-slate-100 mt-3 leading-relaxed">
+                                Loading soal...
+                            </h4>
+                        </div>
+
+                        <!-- Opsi Jawaban (A, B, C, D, E) -->
+                        <div class="space-y-2.5" id="options-container">
+                            <!-- Button Opsi diisi otomatis via JS -->
+                        </div>
+
+                        <!-- Navigasi Soal / Pembahasan -->
+                        <div id="feedback-panel" class="hidden mt-4 p-4 rounded-xl border transition-all duration-300 text-xs sm:text-sm">
+                            <div class="flex items-center gap-2 mb-1">
+                                <span id="feedback-icon"></span>
+                                <span id="feedback-title" class="font-bold">Benar!</span>
+                            </div>
+                            <p id="feedback-text" class="text-slate-300 leading-relaxed"></p>
+                        </div>
+
+                        <!-- Tombol Next/Selesai -->
+                        <div class="mt-5 flex justify-end">
+                            <button id="next-btn" onclick="nextQuestion()" class="py-2.5 px-5 bg-indigo-600 hover:bg-indigo-500 active:bg-indigo-700 text-white rounded-xl text-xs sm:text-sm font-bold transition-all flex items-center gap-2 shadow-lg shadow-indigo-600/30">
+                                <span>Selanjutnya</span>
+                                <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Panel Hasil Akhir Evaluasi -->
+                    <div id="result-block" class="hidden bg-gradient-to-br from-indigo-950/50 via-slate-900 to-slate-950 p-6 rounded-2xl border border-indigo-500/20 text-center space-y-4">
+                        <div class="w-16 h-16 bg-indigo-500/10 text-indigo-400 border border-indigo-500/20 rounded-full flex items-center justify-center mx-auto text-3xl">
+                            <i class="fa-solid fa-trophy"></i>
+                        </div>
+                        <div>
+                            <h4 class="text-lg font-bold text-slate-100">Evaluasi Selesai!</h4>
+                            <p class="text-xs text-slate-400 mt-1">Hasil performa pengerjaan soal latihan Anda:</p>
+                        </div>
+                        <div class="grid grid-cols-2 gap-3 max-w-xs mx-auto">
+                            <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                                <p class="text-[10px] text-slate-400 font-medium">BENAR</p>
+                                <p id="result-correct" class="text-xl font-bold text-emerald-400">0</p>
+                            </div>
+                            <div class="bg-slate-900/60 p-3 rounded-xl border border-slate-800">
+                                <p class="text-[10px] text-slate-400 font-medium">SKOR AKHIR</p>
+                                <p id="result-score" class="text-xl font-bold text-indigo-400">0</p>
+                            </div>
+                        </div>
+                        <p id="result-feedback" class="text-xs sm:text-sm text-slate-300 px-4 leading-relaxed"></p>
+                        <button onclick="resetQuiz()" class="py-2.5 px-5 bg-indigo-600 hover:bg-indigo-500 text-white text-xs sm:text-sm font-bold rounded-xl transition-all inline-flex items-center gap-2">
+                            <i class="fa-solid fa-rotate-left"></i>
+                            <span>Ulangi Evaluasi</span>
+                        </button>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- FOOTER: SMAN 1 Bogor Identity -->
+            <div class="border-t border-slate-700/40 pt-3 mt-auto shrink-0 flex flex-col xs:flex-row justify-between items-center gap-2 text-[11px] text-slate-400">
+                <span class="flex items-center gap-1.5 font-medium">
+                    <span class="inline-block w-2 h-2 rounded-full bg-emerald-500 animate-pulse"></span>
+                    Kelas Matematika Interaktif
+                </span>
+                <span class="text-center xs:text-right font-semibold text-slate-500">© 2026 Nia Sri Kurniasari, S. Pd., M. M</span>
+            </div>
+
+        </div>
+
+        <!-- ================= SEPARUH KANAN: SIMULASI REFLEKSI 3D/AR (50% Lebar) ================= -->
+        <div class="w-full lg:w-1/2 h-[400px] lg:h-full relative bg-slate-950 flex flex-col">
+            
+            <!-- Simulasi Floating Badge / Indicator -->
+            <div class="absolute top-4 left-4 z-10 flex items-center gap-2.5 bg-slate-900/90 backdrop-blur border border-slate-700/50 px-3.5 py-1.5 rounded-full shadow-lg shadow-black/40">
+                <div class="w-2.5 h-2.5 bg-indigo-500 rounded-full animate-ping"></div>
+                <span class="text-xs font-bold text-slate-200 flex items-center gap-1.5">
+                    <i class="fa-solid fa-cube text-indigo-400"></i>
+                    Simulasi Refleksi 3D / AR
+                </span>
+            </div>
+
+            <!-- Assemblr Edu Viewer Frame (Menerima parameter embed dari user) -->
+            <div class="flex-1 w-full h-full relative">
+                <iframe 
+                    src='https://viewer.assemblrworld.com/Embed/-3Q7nCGck9mAJqWswb94' 
+                    allow="camera; microphone; gyroscope; accelerometer; magnetometer; xr-spatial-tracking; fullscreen" 
+                    allowFullScreen
+                    class="w-full h-full border-0 absolute inset-0 z-0"
+                    title="Assemblr Edu 3D Viewer"
+                ></iframe>
+            </div>
+
+            <!-- Bottom Control Helper Badge -->
+            <div class="absolute bottom-4 left-4 right-4 bg-slate-900/80 backdrop-blur border border-slate-800/80 p-3 rounded-xl flex items-center gap-3 shadow-lg z-10">
+                <div class="p-2 bg-indigo-500/10 text-indigo-400 rounded-lg text-sm shrink-0">
+                    <i class="fa-solid fa-info-circle"></i>
+                </div>
+                <div class="min-w-0">
+                    <p class="text-[11px] font-bold text-slate-200">Integrasi Assemblr Edu</p>
+                    <p class="text-[9px] sm:text-[10px] text-slate-400 truncate">Sumbu X, Y, dan Z 3D. Gunakan navigasi sentuh untuk rotasi dan zoom bayangan refleksi.</p>
+                </div>
+            </div>
+
+        </div>
+
+    </div>
+
+    <!-- JAVASCRIPT LOGIC -->
+    <script>
+        // Tab Switcher
+        function switchTab(tabId) {
+            // Hide all tabs
+            document.getElementById('content-tujuan').classList.add('hidden');
+            document.getElementById('content-materi').classList.add('hidden');
+            document.getElementById('content-evaluasi').classList.add('hidden');
+
+            // Reset tab button styles
+            const tabs = ['tujuan', 'materi', 'evaluasi'];
+            tabs.forEach(t => {
+                const btn = document.getElementById(`tab-${t}`);
+                btn.className = "flex-1 py-2 px-3 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-2 text-slate-400 hover:text-white hover:bg-slate-800/50";
+            });
+
+            // Show selected tab & highligt button
+            document.getElementById(`content-${tabId}`).classList.remove('hidden');
+            const activeBtn = document.getElementById(`tab-${tabId}`);
+            activeBtn.className = "flex-1 py-2 px-3 text-xs sm:text-sm font-semibold rounded-lg transition-all duration-300 flex items-center justify-center gap-2 bg-gradient-to-r from-indigo-600 to-indigo-700 text-white shadow-lg shadow-indigo-900/30";
+            
+            // Re-render LaTeX math formulas if switching to materi
+            if (tabId === 'materi') {
+                MathJax.typesetPromise();
+            }
+        }
+
+        // Accordion untuk materi
+        function toggleAccordion(accId) {
+            const element = document.getElementById(accId);
+            const icon = document.getElementById(`icon-${accId}`);
+            const isHidden = element.classList.contains('hidden');
+
+            // Tutup semua accordion terlebih dahulu
+            const accordions = ['acc-sumbuX', 'acc-sumbuY', 'acc-titikO', 'acc-garisYsamaX', 'acc-garisYminX'];
+            accordions.forEach(id => {
+                document.getElementById(id).classList.add('hidden');
+                document.getElementById(`icon-${id}`).style.transform = "rotate(0deg)";
+            });
+
+            // Buka yang di-klik jika sebelumnya tertutup
+            if (isHidden) {
+                element.classList.remove('hidden');
+                icon.style.transform = "rotate(180deg)";
+                MathJax.typesetPromise();
+            }
+        }
+
+        // ================= SISTEM EVALUASI SOAL (10 SOAL) =================
+        const quizData = [
+            {
+                question: "Titik $A(3, -5)$ direfleksikan terhadap sumbu $X$. Koordinat bayangan titik $A'$ adalah...",
+                options: [
+                    "A. $(3, 5)$",
+                    "B. $(-3, -5)$",
+                    "C. $(-3, 5)$",
+                    "D. $(5, 3)$",
+                    "E. $(-5, 3)$"
+                ],
+                correct: 0, // A
+                explanation: "Refleksi terhadap sumbu $X$ memiliki aturan $(x, y) \\rightarrow (x, -y)$. Maka bayangan dari titik $A(3, -5)$ adalah $A'(3, -(-5)) = A'(3, 5)$."
+            },
+            {
+                question: "Bayangan titik $B(-2, 7)$ jika direfleksikan terhadap sumbu $Y$ adalah...",
+                options: [
+                    "A. $(-2, -7)$",
+                    "B. $(2, 7)$",
+                    "C. $(2, -7)$",
+                    "D. $(7, -2)$",
+                    "E. $(-7, 2)$"
+                ],
+                correct: 1, // B
+                explanation: "Refleksi terhadap sumbu $Y$ memiliki aturan $(x, y) \\rightarrow (-x, y)$. Maka bayangan dari titik $B(-2, 7)$ adalah $B'(-(-2), 7) = B'(2, 7)$."
+            },
+            {
+                question: "Titik $C(4, -8)$ dicerminkan terhadap titik pusat $O(0,0)$. Koordinat bayangan titik $C'$ adalah...",
+                options: [
+                    "A. $(-4, -8)$",
+                    "B. $(4, 8)$",
+                    "C. $(-4, 8)$",
+                    "D. $(8, -4)$",
+                    "E. $(-8, 4)$"
+                ],
+                correct: 2, // C
+                explanation: "Refleksi terhadap titik pusat $O(0,0)$ memiliki aturan $(x, y) \\rightarrow (-x, -y)$. Maka bayangan dari titik $C(4, -8)$ adalah $C'(-4, -(-8)) = C'(-4, 8)$."
+            },
+            {
+                question: "Jika titik $D(-3, 6)$ dicerminkan terhadap garis $y = x$, maka koordinat bayangannya adalah...",
+                options: [
+                    "A. $(6, -3)$",
+                    "B. $(-6, 3)$",
+                    "C. $(3, -6)$",
+                    "D. $(-3, -6)$",
+                    "E. $(6, 3)$"
+                ],
+                correct: 0, // A
+                explanation: "Refleksi terhadap garis $y = x$ memiliki aturan $(x, y) \\rightarrow (y, x)$. Maka koordinat bayangan dari $D(-3, 6)$ adalah $D'(6, -3)$."
+            },
+            {
+                question: "Bayangan titik $E(5, -2)$ oleh refleksi terhadap garis $y = -x$ adalah...",
+                options: [
+                    "A. $(-2, 5)$",
+                    "B. $(2, -5)$",
+                    "C. $(-5, 2)$",
+                    "D. $(-2, -5)$",
+                    "E. $(2, 5)$"
+                ],
+                correct: 1, // B
+                explanation: "Refleksi terhadap garis $y = -x$ memiliki aturan $(x, y) \\rightarrow (-y, -x)$. Maka bayangan titik $E(5, -2)$ adalah $E'(-(-2), -5) = E'(2, -5)$."
+            },
+            {
+                question: "Bayangan dari kurva garis $y = 2x + 3$ yang direfleksikan terhadap sumbu $X$ adalah...",
+                options: [
+                    "A. $y = -2x - 3$",
+                    "B. $y = -2x + 3$",
+                    "C. $y = 2x - 3$",
+                    "D. $x = 2y + 3$",
+                    "E. $x = -2y - 3$"
+                ],
+                correct: 0, // A
+                explanation: "Oleh refleksi terhadap sumbu $X$, kita punya $x' = x$ dan $y' = -y$ atau $y = -y'$. Substitusikan ke persamaan: $(-y') = 2(x') + 3 \\Rightarrow y' = -2x' - 3$."
+            },
+            {
+                question: "Titik $P'(4, -7)$ adalah bayangan dari titik $P$ setelah dicerminkan terhadap sumbu $Y$. Koordinat titik $P$ asal adalah...",
+                options: [
+                    "A. $(4, 7)$",
+                    "B. $(-4, 7)$",
+                    "C. $(-4, -7)$",
+                    "D. $(7, -4)$",
+                    "E. $(-7, 4)$"
+                ],
+                correct: 2, // C
+                explanation: "Karena pencerminan sumbu $Y$ memetakan $(x,y) \\rightarrow (-x,y)$, maka untuk mengembalikan bayangan $P'(4, -7)$ ke asal, kita kalikan komponen $x$ dengan $-1$, menghasilkan $P(-4, -7)$."
+            },
+            {
+                question: "Titik $Q(a, b)$ direfleksikan terhadap garis $y = x$ menghasilkan bayangan $Q'(2a - 3, a + 1)$. Jika nilai $a = 2$, berapakah nilai $b$?",
+                options: [
+                    "A. $1$",
+                    "B. $2$",
+                    "C. $3$",
+                    "D. $4$",
+                    "E. $5$"
+                ],
+                correct: 0, // A
+                explanation: "Refleksi terhadap $y = x$ memetakan $(a, b) \\rightarrow (b, a)$. Berarti bayangannya adalah $Q'(b, a)$. Kita peroleh persamaan $b = 2a - 3$. Substitusikan $a = 2 \\Rightarrow b = 2(2) - 3 = 1$."
+            },
+            {
+                question: "Sebuah lingkaran dengan persamaan $x^2 + y^2 = 9$ dicerminkan terhadap garis $y = -x$. Persamaan bayangannya adalah...",
+                options: [
+                    "A. $-x^2 - y^2 = 9$",
+                    "B. $x^2 + y^2 = -9$",
+                    "C. $y^2 - x^2 = 9$",
+                    "D. $x^2 + y^2 = 9$",
+                    "E. $x^2 - y^2 = 9$"
+                ],
+                correct: 3, // D
+                explanation: "Pencerminan terhadap $y = -x$ memetakan $x' = -y$ dan $y' = -x$. Substitusi menghasilkan $(-y')^2 + (-x')^2 = 9 \\Rightarrow (y')^2 + (x')^2 = 9$, persamaannya tetap sama."
+            },
+            {
+                question: "Titik $R(2, 4)$ direfleksikan berturut-turut terhadap sumbu $X$, kemudian dilanjutkan pencerminan terhadap garis $y = x$. Koordinat bayangan akhir adalah...",
+                options: [
+                    "A. $(-4, 2)$",
+                    "B. $(4, -2)$",
+                    "C. $(-2, -4)$",
+                    "D. $(4, 2)$",
+                    "E. $(-4, -2)$"
+                ],
+                correct: 4, // E (Seharusnya (-4, 2) untuk sumbu X lalu y=x? Mari hitung: (2,4) -> Sumbu X -> (2,-4) -> Garis y=x -> (-4,2). Koreksi opsi)
+                options: [
+                    "A. $(-4, 2)$",
+                    "B. $(4, -2)$",
+                    "C. $(-2, -4)$",
+                    "D. $(4, 2)$",
+                    "E. $(-4, -2)$"
+                ],
+                correct: 0, // A
+                explanation: "Tahap 1: Refleksi $R(2,4)$ terhadap sumbu $X \\rightarrow R'(2, -4)$. Tahap 2: Refleksi $R'(2, -4)$ terhadap garis $y=x \\rightarrow R''(-4, 2)$."
+            }
+        ];
+
+        let currentQuestion = 0;
+        let score = 0;
+        let isAnswered = false;
+
+        function loadQuestion() {
+            isAnswered = false;
+            document.getElementById('feedback-panel').classList.add('hidden');
+            document.getElementById('next-btn').classList.add('hidden');
+
+            const currentData = quizData[currentQuestion];
+            document.getElementById('current-question-num').innerText = currentQuestion + 1;
+            document.getElementById('question-text').innerHTML = currentData.question;
+
+            const optionsContainer = document.getElementById('options-container');
+            optionsContainer.innerHTML = '';
+
+            currentData.options.forEach((opt, index) => {
+                const btn = document.createElement('button');
+                btn.className = "w-full p-3.5 text-left text-xs sm:text-sm font-medium rounded-xl border border-slate-800 bg-slate-900/40 hover:bg-slate-800/40 hover:border-slate-700 transition-all duration-200 flex items-center justify-between group";
+                btn.onclick = () => selectOption(index);
+                btn.id = `opt-${index}`;
+                
+                btn.innerHTML = `
+                    <span>${opt}</span>
+                    <span class="w-5 h-5 rounded-full border border-slate-700 flex items-center justify-center text-[10px] group-hover:border-indigo-500 transition-all text-transparent">
+                        <i class="fa-solid fa-check"></i>
+                    </span>
+                `;
+                optionsContainer.appendChild(btn);
+            });
+
+            // Trigger MathJax typeset to render LaTeX inside quiz
+            MathJax.typesetPromise();
+        }
+
+        function selectOption(selectedIndex) {
+            if (isAnswered) return;
+            isAnswered = true;
+
+            const currentData = quizData[currentQuestion];
+            const feedbackPanel = document.getElementById('feedback-panel');
+            const feedbackIcon = document.getElementById('feedback-icon');
+            const feedbackTitle = document.getElementById('feedback-title');
+            const feedbackText = document.getElementById('feedback-text');
+
+            // Cek Benar / Salah
+            if (selectedIndex === currentData.correct) {
+                score += 10;
+                document.getElementById('score-counter').innerText = `Skor Saat Ini: ${score}`;
+                
+                // Style Tombol Benar
+                const correctBtn = document.getElementById(`opt-${selectedIndex}`);
+                correctBtn.className = "w-full p-3.5 text-left text-xs sm:text-sm font-semibold rounded-xl border border-emerald-500/50 bg-emerald-950/20 text-emerald-400 transition-all duration-200 flex items-center justify-between";
+                correctBtn.querySelector('span:last-child').className = "w-5 h-5 rounded-full bg-emerald-500 text-white flex items-center justify-center text-[10px]";
+
+                // Tampilkan Feedback Positif
+                feedbackPanel.className = "mt-4 p-4 rounded-xl border border-emerald-500/20 bg-emerald-950/20 text-xs sm:text-sm text-emerald-300 block";
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-check"></i>';
+                feedbackTitle.innerText = "Benar sekali!";
+            } else {
+                // Style Tombol Salah
+                const wrongBtn = document.getElementById(`opt-${selectedIndex}`);
+                wrongBtn.className = "w-full p-3.5 text-left text-xs sm:text-sm font-semibold rounded-xl border border-rose-500/50 bg-rose-950/20 text-rose-400 transition-all duration-200 flex items-center justify-between";
+                wrongBtn.querySelector('span:last-child').className = "w-5 h-5 rounded-full bg-rose-500 text-white flex items-center justify-center text-[10px]";
+                wrongBtn.querySelector('span:last-child').innerHTML = '<i class="fa-solid fa-xmark"></i>';
+
+                // Tampilkan Tombol Jawaban yang Benar
+                const correctBtn = document.getElementById(`opt-${currentData.correct}`);
+                correctBtn.className = "w-full p-3.5 text-left text-xs sm:text-sm font-semibold rounded-xl border border-emerald-500/30 bg-emerald-950/10 text-emerald-400/90 transition-all duration-200 flex items-center justify-between";
+
+                // Tampilkan Feedback Negatif
+                feedbackPanel.className = "mt-4 p-4 rounded-xl border border-rose-500/20 bg-rose-950/20 text-xs sm:text-sm text-rose-300 block";
+                feedbackIcon.innerHTML = '<i class="fa-solid fa-circle-xmark"></i>';
+                feedbackTitle.innerText = "Kurang Tepat.";
+            }
+
+            // Tampilkan penjelasan pembahasan
+            feedbackText.innerHTML = `<strong>Pembahasan:</strong> ${currentData.explanation}`;
+            MathJax.typesetPromise();
+
+            // Ubah teks tombol jika soal terakhir
+            const nextBtn = document.getElementById('next-btn');
+            if (currentQuestion === quizData.length - 1) {
+                nextBtn.querySelector('span').innerText = "Selesai Evaluasi";
+            } else {
+                nextBtn.querySelector('span').innerText = "Selanjutnya";
+            }
+            nextBtn.classList.remove('hidden');
+        }
+
+        function nextQuestion() {
+            if (currentQuestion < quizData.length - 1) {
+                currentQuestion++;
+                loadQuestion();
+            } else {
+                showQuizResult();
+            }
+        }
+
+        function showQuizResult() {
+            document.getElementById('quiz-block').classList.add('hidden');
+            const resultBlock = document.getElementById('result-block');
+            resultBlock.classList.remove('hidden');
+
+            const correctCount = score / 10;
+            document.getElementById('result-correct').innerText = `${correctCount} / 10`;
+            document.getElementById('result-score').innerText = score;
+
+            let feedbackText = "";
+            if (score === 100) {
+                feedbackText = "Sempurna! Anda telah memahami seluruh konsep dasar refleksi (pencerminan) dengan sangat baik. Pertahankan prestasimu!";
+            } else if (score >= 70) {
+                feedbackText = "Hebat! Anda telah memahami sebagian besar konsep pencerminan. Lakukan review sedikit lagi pada bagian materi yang masih keliru.";
+            } else {
+                feedbackText = "Jangan menyerah! Silakan pelajari kembali uraian rumus materi pencerminan di tab Materi dan coba manfaatkan visualisasi simulasi 3D untuk mempermudah bayangan koordinat.";
+            }
+            document.getElementById('result-feedback').innerText = feedbackText;
+        }
+
+        function resetQuiz() {
+            score = 0;
+            currentQuestion = 0;
+            document.getElementById('score-counter').innerText = "Skor Saat Ini: 0";
+            document.getElementById('result-block').classList.add('hidden');
+            document.getElementById('quiz-block').classList.remove('hidden');
+            loadQuestion();
+        }
+
+        // Jalankan saat load halaman pertama kali
+        window.onload = function () {
+            loadQuestion();
+        }
+    </script>
+</body>
+</html>
